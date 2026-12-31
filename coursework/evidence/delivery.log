@@ -1,0 +1,6 @@
+50 objects imported automatically (use -v 2 for details).
+
+fixed subscription: received workspaces.AbC
+dynamic subscription: received workspace.AbC
+fixed subscription: no message within 0.5 s (expected)
+original prefix restored: PASS

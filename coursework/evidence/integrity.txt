@@ -1,0 +1,8 @@
+606e0db -> 7555aef and review tree: byte-identical SHA-256
+af8e475f5ac84daf885bd9630b85a0ba947b8eca80f6516188177085be5a8be9  src/tests/events/test_channel_contract.py
+f8b2ec6122ea161d6e398a6e3858239915ee6de3e7a968e7972fa2aef509afc7  coursework/run_contract.py
+1429aee60e4f88d69b738fdf1b6ba3d92e31b506fcc4dd795f579b0c3e1430b1  docs/agent/api/invariants.yaml
+9efe94bb04bdeb84729e4957fccaf675eabcf347c9f33a44f3ce9e7a8c8be419  docs/agent/api/contracts.yaml
+Unchanged public signatures, imports and constants (AST): PASS
+Production delta: src/events/channels.py only
+Five failures, all workspace: PASS

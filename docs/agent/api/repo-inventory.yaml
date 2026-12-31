@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api
 status: current
 evidence_mode: observed
-last_validated: '2026-12-02'
+last_validated: '2026-12-31'
 owners:
   primary: null
   source_of_truth: false
@@ -49,6 +49,6 @@ entry_points:
 - src/events/actions.py
 commands: []
 external_boundaries:
-- 消息投递后端（此次未启动）
+- 投递对照使用内存频道层，外部消息服务不在本次验证范围内。
 configs:
 - INSTALL.md

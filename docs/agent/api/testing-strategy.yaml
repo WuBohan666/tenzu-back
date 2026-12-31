@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api
 status: current
 evidence_mode: observed
-last_validated: '2026-12-02'
+last_validated: '2026-12-31'
 owners:
   primary: null
   source_of_truth: false
@@ -31,14 +31,13 @@ evidence:
   confidence: high
 unknowns: []
 test_structure:
-- 发布集成测试
-- 频道边界的独立预期值测试
+- 核对频道边界的独立字面量，另跑 Django 事件模块及内存频道投递对照。
 quality_attribute_coverage:
-- 协议兼容性
+- 频道名兼容性与既有订阅地址的可达性
 coverage_gaps:
-- 本地运行隔离了 Django 模型与消息后端，不能验证真实收发。
+- 默认 pytest 忽略 tests/integration 和 tests/unit。未覆盖真实 WebSocket 客户端和 Redis 跨进程投递。
 risk_to_test_priorities:
-- 优先检查完整前缀、缓存标识、空串、含点字符串和固定 UUID。
-known_blockers:
-- 开发栈需要 Docker；本机未找到 docker 命令。
-operability_checks: []
+- 对 risk:events.rename 先运行 command:events.contract，再运行 command:events.mutation 和 command:events.delivery。
+known_blockers: []
+operability_checks:
+- Django 用例需测试环境；离线契约仅需 Python 3.10+。

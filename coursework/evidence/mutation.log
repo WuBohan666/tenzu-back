@@ -1,0 +1,85 @@
+[Temporary paths shortened. End-of-line spaces in diff output shown as U+2420.]
+shared oracle: PASS 'workspace.AbC' 'workspace.AbC'
+test_scoped_channels (<run_path>.ChannelContract) ... test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='plain'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='empty'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='opaque'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='uuid'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='model'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='plain'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='empty'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='opaque'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='uuid'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='model'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='plain'): FAIL
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='empty'): FAIL
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='opaque'): FAIL
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='uuid'): FAIL
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='model'): FAIL
+test_system (<run_path>.ChannelContract) ... ok
+
+======================================================================
+FAIL: test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='plain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/tests/events/test_channel_contract.py", line 33, in test_scoped_channels
+    self.assertEqual(build(**{keyword: value}), prefix + suffix)
+AssertionError: 'workspace.AbC' != 'workspaces.AbC'
+- workspace.AbC
++ workspaces.AbC
+?          +
+
+
+======================================================================
+FAIL: test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/tests/events/test_channel_contract.py", line 33, in test_scoped_channels
+    self.assertEqual(build(**{keyword: value}), prefix + suffix)
+AssertionError: 'workspace.' != 'workspaces.'
+- workspace.
++ workspaces.
+?          +
+
+
+======================================================================
+FAIL: test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='opaque')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/tests/events/test_channel_contract.py", line 33, in test_scoped_channels
+    self.assertEqual(build(**{keyword: value}), prefix + suffix)
+AssertionError: 'workspace. X.y ' != 'workspaces. X.y '
+- workspace. X.y ␠
++ workspaces. X.y ␠
+?          +
+
+
+======================================================================
+FAIL: test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='uuid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/tests/events/test_channel_contract.py", line 33, in test_scoped_channels
+    self.assertEqual(build(**{keyword: value}), prefix + suffix)
+AssertionError: 'workspace._____________________w' != 'workspaces._____________________w'
+- workspace._____________________w
++ workspaces._____________________w
+?          +
+
+
+======================================================================
+FAIL: test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/tests/events/test_channel_contract.py", line 33, in test_scoped_channels
+    self.assertEqual(build(**{keyword: value}), prefix + suffix)
+AssertionError: 'workspace.cached-id' != 'workspaces.cached-id'
+- workspace.cached-id
++ workspaces.cached-id
+?          +
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+FAILED (failures=5)
+
+Mutation detected in all five workspace cases.

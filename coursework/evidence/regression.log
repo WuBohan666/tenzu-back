@@ -1,0 +1,10 @@
+Django / pytest -n 2 -q, src/pytest.ini (excludes tests/integration and tests/unit)
+Initial run before message compilation (summary):
+=========================== short test summary info ============================
+FAILED tests/emails/test_templatetags.py::test_display_lifetime - AssertionError: assert 'datetime.lifetime.days 3' == '3 days'
+
+  - 3 days
+  + datetime.lifetime.days 3
+= 1 failed, 1564 passed, 1208 warnings, 15 subtests passed in 61.97s (0:01:01) =
+Environment preparation: python manage.py compilemessages --verbosity 0 (exit 0)
+Repeated run: =========== 1565 passed, 1209 warnings, 15 subtests passed in 57.48s ===========
