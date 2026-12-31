@@ -1,0 +1,22 @@
+test_scoped_channels (<run_path>.ChannelContract) ... test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='plain'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='empty'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='opaque'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='uuid'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='user', case='model'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='plain'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='empty'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='opaque'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='uuid'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='project', case='model'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='plain'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='empty'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='opaque'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='uuid'): PASS
+test_scoped_channels (<run_path>.ChannelContract) (channel='workspace', case='model'): PASS
+ok
+test_system (<run_path>.ChannelContract) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK

@@ -34,3 +34,9 @@ invariants:
 - id: invariant:events.namespace
   summary: 资源频道使用原有前缀。
   locked: true
+- id: invariant:events.opaque
+  summary: 字符串逐字符保留，空字符串仍保留前缀末尾的点。
+  locked: true
+- id: invariant:events.cached-key
+  summary: 模型使用其 b64id；UUID 使用既有编码器。
+  locked: true
