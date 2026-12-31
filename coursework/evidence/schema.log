@@ -1,0 +1,13 @@
+architecture.yaml schema and evidence OK
+change-guide.yaml schema and evidence OK
+contracts.yaml schema and evidence OK
+data-model.yaml schema and evidence OK
+dependency-rules.yaml schema and evidence OK
+design-issues.yaml schema and evidence OK
+invariants.yaml schema and evidence OK
+repo-inventory.yaml schema and evidence OK
+risk-register.yaml schema and evidence OK
+testing-strategy.yaml schema and evidence OK
+validation-baseline.yaml schema and evidence OK
+Risk reference integrity OK
+11 artifact scopes and evidence definitions verified (AST).

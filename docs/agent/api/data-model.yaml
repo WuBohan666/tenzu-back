@@ -1,0 +1,44 @@
+schema_version: '1.0'
+artifact: data_model
+artifact_id: repo:events.data-model
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:data-model.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:data-model.2
+  kind: code
+  path: src/commons/utils/uuid.py
+  symbol: encode_uuid_to_b64str
+  command: null
+  observation: UUID 按原始字节进行 URL 安全 Base64 编码并去除填充。
+  confidence: high
+unknowns: []
+entities:
+- id: entity:events.channel
+  description: 运行时字符串；资源前缀及标识共同定位频道。
+lifecycles:
+- 构造、用于订阅或发布
+serialized_formats:
+- system
+- users.{id}
+- projects.{id}
+- workspaces.{id}
+retention_notes: []
+compliance_notes: []

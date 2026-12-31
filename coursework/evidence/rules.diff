@@ -1,0 +1,29 @@
+diff --git a/docs/agent/api/contracts.yaml b/docs/agent/api/contracts.yaml
+index 8d031c2..9a74f64 100644
+--- a/docs/agent/api/contracts.yaml
++++ b/docs/agent/api/contracts.yaml
+@@ -38,3 +38,10 @@ contracts:
+   consumers:
+   - src/events/actions.py
+   - src/events/event_manager.py
++  compatibility: system_channel() == system；user/project/workspace 前缀分别为 users.、projects.、workspaces.。公开关键字为
++    user/project/workspace。
++  inputs:
++    对应模型: 读取已有 b64id
++    UUID: 复用 URL 安全无填充编码
++    字符串: 原样拼接，包括空值、点以及首尾空格
++  verification: src/tests/events/test_channel_contract.py
+diff --git a/docs/agent/api/invariants.yaml b/docs/agent/api/invariants.yaml
+index 66bd14b..69e58d8 100644
+--- a/docs/agent/api/invariants.yaml
++++ b/docs/agent/api/invariants.yaml
+@@ -34,3 +34,9 @@ invariants:
+ - id: invariant:events.namespace
+   summary: 资源频道使用原有前缀。
+   locked: true
++- id: invariant:events.opaque
++  summary: 字符串逐字符保留，空字符串仍保留前缀末尾的点。
++  locked: true
++- id: invariant:events.cached-key
++  summary: 模型使用其 b64id；UUID 使用既有编码器。
++  locked: true

@@ -1,0 +1,42 @@
+schema_version: '1.0'
+artifact: invariants
+artifact_id: repo:events.invariants
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:invariants.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:invariants.2
+  kind: code
+  path: src/commons/utils/uuid.py
+  symbol: encode_uuid_to_b64str
+  command: null
+  observation: UUID 按原始字节进行 URL 安全 Base64 编码并去除填充。
+  confidence: high
+unknowns: []
+invariants:
+- id: invariant:events.namespace
+  summary: 资源频道使用原有前缀。
+  locked: true
+- id: invariant:events.opaque
+  summary: 字符串逐字符保留，空字符串仍保留前缀末尾的点。
+  locked: true
+- id: invariant:events.cached-key
+  summary: 模型使用其 b64id；UUID 使用既有编码器。
+  locked: true

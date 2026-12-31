@@ -1,0 +1,43 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: repo:events.testing-strategy
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-31'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:testing-strategy.1
+  kind: code
+  path: src/tests/integration/taiga/events/test_manager.py
+  symbol: test_pubsub_manager_publish_on_user_channel
+  command: null
+  observation: 该组集成测试用命名函数计算订阅目标和期望频道。
+  confidence: high
+- id: ev:testing-strategy.2
+  kind: code
+  path: src/tests/events/test_channel_contract.py
+  symbol: ChannelContract
+  command: null
+  observation: 独立字面量锁定完整频道名。
+  confidence: high
+unknowns: []
+test_structure:
+- 核对频道边界的独立字面量，另跑 Django 事件模块及内存频道投递对照。
+quality_attribute_coverage:
+- 频道名兼容性与既有订阅地址的可达性
+coverage_gaps:
+- 默认 pytest 忽略 tests/integration 和 tests/unit。未覆盖真实 WebSocket 客户端和 Redis 跨进程投递。
+risk_to_test_priorities:
+- 对 risk:events.rename 先运行 command:events.contract，再运行 command:events.mutation 和 command:events.delivery。
+known_blockers: []
+operability_checks:
+- Django 用例需测试环境；离线契约仅需 Python 3.10+。

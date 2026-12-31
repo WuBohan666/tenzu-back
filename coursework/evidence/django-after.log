@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+django: version: 6.1.2, settings: tests.settings_test (from option)
+rootdir: /tenzu
+configfile: pytest.ini
+plugins: rerunfailures-16.7, anyio-4.15.1, Faker-40.43.0, cov-7.1.0, django-4.14.0, xdist-3.8.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+tests/events/test_actions.py::test_signin_unsubscribes_the_channels_of_the_previous_user PASSED [  5%]
+tests/events/test_actions.py::test_signin_keeps_the_channels_when_the_user_is_unchanged PASSED [ 11%]
+tests/events/test_actions.py::test_signout_local_unsubscribes_every_channel PASSED [ 16%]
+tests/events/test_actions.py::test_signout_local_sets_the_scope_user_to_anonymous PASSED [ 22%]
+tests/events/test_actions.py::test_signout_local_broadcasts_nothing PASSED [ 27%]
+tests/events/test_actions.py::test_signout_local_sends_not_signed_in_when_the_consumer_is_anonymous PASSED [ 33%]
+tests/events/test_api.py::test_signin_subscribes_every_tab_of_the_user_to_the_user_channel PASSED [ 38%]
+tests/events/test_api.py::test_signout_sends_the_signout_response_to_the_other_tabs_of_the_user PASSED [ 44%]
+tests/events/test_api.py::test_signout_sends_nothing_to_the_tab_that_sent_it PASSED [ 50%]
+tests/events/test_api.py::test_signout_unsubscribes_every_tab_of_the_user_from_the_user_channel PASSED [ 55%]
+tests/events/test_channel_contract.py::ChannelContract::test_scoped_channels
+tests/events/test_channel_contract.py::ChannelContract::test_scoped_channels PASSED [ 61%]
+tests/events/test_channel_contract.py::ChannelContract::test_system PASSED [ 66%]
+tests/events/test_consumers.py::test_unsubscribe_all_discards_every_channel_from_the_channel_layer PASSED [ 72%]
+tests/events/test_consumers.py::test_send_action_response_unsubscribes_every_channel_when_the_action_is_signout PASSED [ 77%]
+tests/events/test_consumers.py::test_send_action_response_sets_the_scope_user_to_anonymous_when_the_action_is_signout PASSED [ 83%]
+tests/events/test_consumers.py::test_send_action_response_sends_the_signout_response_when_the_sender_is_another_consumer PASSED [ 88%]
+tests/events/test_consumers.py::test_send_action_response_sends_nothing_when_the_sender_is_this_consumer PASSED [ 94%]
+tests/events/test_consumers.py::test_send_action_response_sends_the_signin_response_to_its_sender PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/events/test_api.py::test_signin_subscribes_every_tab_of_the_user_to_the_user_channel
+tests/events/test_api.py::test_signout_sends_the_signout_response_to_the_other_tabs_of_the_user
+tests/events/test_api.py::test_signout_sends_nothing_to_the_tab_that_sent_it
+tests/events/test_api.py::test_signout_unsubscribes_every_tab_of_the_user_from_the_user_channel
+  /usr/local/lib/python3.14/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 24 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/events/test_api.py::test_signin_subscribes_every_tab_of_the_user_to_the_user_channel
+tests/events/test_api.py::test_signout_sends_the_signout_response_to_the_other_tabs_of_the_user
+tests/events/test_api.py::test_signout_sends_nothing_to_the_tab_that_sent_it
+tests/events/test_api.py::test_signout_unsubscribes_every_tab_of_the_user_from_the_user_channel
+  /usr/local/lib/python3.14/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 24 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============== 18 passed, 8 warnings, 15 subtests passed in 7.27s ==============

@@ -1,0 +1,46 @@
+schema_version: '1.0'
+artifact: change_guide
+artifact_id: repo:events.change-guide
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-31'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:change-guide.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:change-guide.2
+  kind: code
+  path: src/tests/events/test_channel_contract.py
+  symbol: ChannelContract
+  command: null
+  observation: 独立字面量锁定完整频道名。
+  confidence: high
+unknowns: []
+change_workflows:
+- 审查禁止变更的规则；冻结契约测试；提取私有函数；复跑；注入反例。
+routing:
+  production: src/events/channels.py
+  contract: contract:events.channel-name
+doc_update_rules:
+- 新增可接受输入属于协议变更，需人工审核；还原实现时保留基线测试。
+checklists:
+- id: review:events.naming
+  items:
+  - 对照前后测试散列
+  - 检查三个关键字参数
+  - 检查依赖方向和公开输出
+  - 验证反例能使契约测试失败

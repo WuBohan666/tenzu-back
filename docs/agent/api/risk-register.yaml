@@ -1,0 +1,58 @@
+schema_version: '1.0'
+artifact: risk_register
+artifact_id: repo:events.risk-register
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-31'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:risk-register.1
+  kind: code
+  path: src/tests/integration/taiga/events/test_manager.py
+  symbol: test_pubsub_manager_publish_on_user_channel
+  command: null
+  observation: 该组集成测试用命名函数计算订阅目标和期望频道。
+  confidence: high
+- id: ev:risk-register.2
+  kind: code
+  path: src/tests/events/test_channel_contract.py
+  symbol: ChannelContract
+  command: null
+  observation: 独立字面量锁定完整频道名。
+  confidence: high
+- id: ev:risk-register.3
+  kind: code
+  path: coursework/check_delivery.py
+  symbol: probe
+  command: null
+  observation: 在同一内存频道层对比固定订阅与动态订阅。
+  confidence: high
+unknowns: []
+risks:
+- id: risk:events.rename
+  title: 同源期望掩盖前缀漂移
+  severity: high
+  confidence: high
+  status: 独立断言和内存投递对照均可发现地址漂移；真实网络未验
+  evidence_refs:
+  - ev:risk-register.1
+  - ev:risk-register.2
+  - ev:risk-register.3
+  affected_refs:
+  - contract:events.channel-name
+  recommended_action: 保留旧地址字面量。协议变更时另审迁移窗口和双版本兼容性。
+  mitigation_refs:
+  - invariant:events.namespace
+  test_refs:
+  - command:events.contract
+  - command:events.mutation
+  - command:events.delivery
