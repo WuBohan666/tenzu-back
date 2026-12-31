@@ -1,0 +1,35 @@
+schema_version: '1.0'
+artifact: design_issues
+artifact_id: repo:events.design-issues
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:design-issues.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:design-issues.2
+  kind: code
+  path: src/tests/integration/taiga/events/test_manager.py
+  symbol: test_pubsub_manager_publish_on_user_channel
+  command: null
+  observation: 该组集成测试用命名函数计算订阅目标和期望频道。
+  confidence: high
+unknowns: []
+issues:
+- id: issue:events.duplicate-selection
+  summary: 原实现重复模型、UUID、字符串三分支；任一副本单独改动会导致命名行为漂移。

@@ -1,0 +1,43 @@
+schema_version: '1.0'
+artifact: validation_baseline
+artifact_id: repo:events.validation-baseline
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:validation-baseline.1
+  kind: code
+  path: src/tests/events/test_channel_contract.py
+  symbol: ChannelContract
+  command: null
+  observation: 独立字面量锁定完整频道名。
+  confidence: high
+- id: ev:validation-baseline.2
+  kind: code
+  path: src/tests/integration/taiga/events/test_manager.py
+  symbol: test_pubsub_manager_publish_on_user_channel
+  command: null
+  observation: 该组集成测试用命名函数计算订阅目标和期望频道。
+  confidence: high
+unknowns: []
+commands:
+- id: command:events.contract
+  command: python coursework/run_contract.py
+  expected: 退出码 0；15 个子用例和 1 个系统频道断言通过。
+blockers:
+- 完整测试套件需要项目开发环境。
+recommended_order:
+- 固定上游版本
+- 先跑原实现
+- 同一测试验证改后实现
+- 在副本注入前缀错误

@@ -1,0 +1,52 @@
+schema_version: '1.0'
+artifact: dependency_rules
+artifact_id: repo:events.dependency-rules
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:dependency-rules.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:dependency-rules.2
+  kind: code
+  path: src/commons/utils/uuid.py
+  symbol: encode_uuid_to_b64str
+  command: null
+  observation: UUID 按原始字节进行 URL 安全 Base64 编码并去除填充。
+  confidence: high
+- id: ev:dependency-rules.3
+  kind: code
+  path: src/events/actions.py
+  symbol: can_user_subscribe_to_project_channel
+  command: null
+  observation: 项目订阅权限由调用层判定。
+  confidence: high
+unknowns: []
+layers:
+- 订阅/发布
+- 频道命名
+- UUID 编码
+rules:
+- id: rule:events.encoding
+  summary: 频道模块复用 commons.utils.uuid，不导入 actions 或 event_manager。
+allowed_dependencies:
+- src/commons/utils/uuid.py
+- 三种资源的模型类型
+violations: []
+coupling_hotspots:
+- 三个资源入口都需要识别各自的模型类型。

@@ -1,0 +1,44 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: repo:events.testing-strategy
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:testing-strategy.1
+  kind: code
+  path: src/tests/integration/taiga/events/test_manager.py
+  symbol: test_pubsub_manager_publish_on_user_channel
+  command: null
+  observation: 该组集成测试用命名函数计算订阅目标和期望频道。
+  confidence: high
+- id: ev:testing-strategy.2
+  kind: code
+  path: src/tests/events/test_channel_contract.py
+  symbol: ChannelContract
+  command: null
+  observation: 独立字面量锁定完整频道名。
+  confidence: high
+unknowns: []
+test_structure:
+- 发布集成测试
+- 频道边界的独立预期值测试
+quality_attribute_coverage:
+- 协议兼容性
+coverage_gaps:
+- 本地运行隔离了 Django 模型与消息后端，不能验证真实收发。
+risk_to_test_priorities:
+- 优先检查完整前缀、缓存标识、空串、含点字符串和固定 UUID。
+known_blockers:
+- 开发栈需要 Docker；本机未找到 docker 命令。
+operability_checks: []

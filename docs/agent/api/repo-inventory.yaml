@@ -1,0 +1,54 @@
+schema_version: '1.0'
+artifact: repo_inventory
+artifact_id: repo:events.repo-inventory
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:repo-inventory.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:repo-inventory.2
+  kind: code
+  path: src/events/event_manager.py
+  symbol: publish_on_user_channel
+  command: null
+  observation: 发布端通过命名函数选定频道。
+  confidence: high
+- id: ev:repo-inventory.3
+  kind: code
+  path: src/events/actions.py
+  symbol: can_user_subscribe_to_project_channel
+  command: null
+  observation: 项目订阅权限由调用层判定。
+  confidence: high
+unknowns: []
+project:
+  name: Tenzu backend
+  upstream: 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+directories:
+- src/events
+- src/commons/utils
+entry_points:
+- src/events/channels.py
+- src/events/event_manager.py
+- src/events/actions.py
+commands: []
+external_boundaries:
+- 消息投递后端（此次未启动）
+configs:
+- INSTALL.md

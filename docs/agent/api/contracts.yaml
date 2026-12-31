@@ -1,0 +1,40 @@
+schema_version: '1.0'
+artifact: contracts
+artifact_id: repo:events.contracts
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:contracts.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:contracts.2
+  kind: code
+  path: src/commons/utils/uuid.py
+  symbol: encode_uuid_to_b64str
+  command: null
+  observation: UUID 按原始字节进行 URL 安全 Base64 编码并去除填充。
+  confidence: high
+unknowns: []
+contracts:
+- id: contract:events.channel-name
+  kind: function
+  summary: 频道名与上游兼容。
+  owner: events
+  consumers:
+  - src/events/actions.py
+  - src/events/event_manager.py

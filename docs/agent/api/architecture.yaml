@@ -1,0 +1,68 @@
+schema_version: '1.0'
+artifact: architecture
+artifact_id: repo:events.architecture
+scope:
+  id: scope:events.channels
+  kind: path
+  source: src/events/channels.py
+  docs_path: docs/agent/api
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+evidence:
+- id: ev:architecture.1
+  kind: code
+  path: src/events/channels.py
+  symbol: user_channel
+  command: null
+  observation: 三个公开构造器按资源类型命名。
+  confidence: high
+- id: ev:architecture.2
+  kind: code
+  path: src/events/event_manager.py
+  symbol: publish_on_user_channel
+  command: null
+  observation: 发布端通过命名函数选定频道。
+  confidence: high
+- id: ev:architecture.3
+  kind: code
+  path: src/events/actions.py
+  symbol: can_user_subscribe_to_project_channel
+  command: null
+  observation: 项目订阅权限由调用层判定。
+  confidence: high
+- id: ev:architecture.4
+  kind: code
+  path: src/commons/utils/uuid.py
+  symbol: encode_uuid_to_b64str
+  command: null
+  observation: UUID 按原始字节进行 URL 安全 Base64 编码并去除填充。
+  confidence: high
+unknowns: []
+architecture:
+  style: 事件发布/订阅；本次只覆盖命名路径
+  style_rationale: 订阅动作和发布管理器分别调用同一组名称构造器。
+  alternatives_considered:
+  - 在每个调用方拼接前缀会造成协议重复。
+  boundaries:
+  - 权限检查在 actions；名称生成在 channels
+  reliability_expectations:
+    degradation_strategy: null
+  observability_expectations:
+    metrics: null
+  security_assumptions:
+  - 频道名不承担鉴权。
+components:
+- id: component:events.channels
+  path: src/events/channels.py
+dependency_direction:
+  flow: actions / event_manager → channels → commons.utils.uuid
+execution_flows:
+- 订阅请求通过检查后组装频道名；发布端组装相同名称后投递。
+side_effect_boundaries:
+- 频道名生成无消息投递。
