@@ -33,15 +33,16 @@ def system_channel() -> str:
     return _SYSTEM_CHANNEL_PATTERN
 
 
+def _channel_key(resource: User | Project | Workspace | str | UUID, model_type: type) -> str:
+    if isinstance(resource, model_type):
+        return resource.b64id
+    if isinstance(resource, UUID):
+        return encode_uuid_to_b64str(resource)
+    return resource
+
+
 def user_channel(user: User | str | UUID) -> str:
-    key = (
-        user.b64id
-        if isinstance(user, User)
-        else encode_uuid_to_b64str(user)
-        if isinstance(user, UUID)
-        else user
-    )
-    return _USER_CHANNEL_PATTERN.format(id=key)
+    return _USER_CHANNEL_PATTERN.format(id=_channel_key(user, User))
 
 
 def project_channel(project: Project | str | UUID) -> str:
@@ -49,14 +50,7 @@ def project_channel(project: Project | str | UUID) -> str:
     prefer passing Project or str to make use of cached b64id,
     use UUID if you are dealing with non prefetched related objects
     """
-    key = (
-        project.b64id
-        if isinstance(project, Project)
-        else encode_uuid_to_b64str(project)
-        if isinstance(project, UUID)
-        else project
-    )
-    return _PROJECT_CHANNEL_PATTERN.format(id=key)
+    return _PROJECT_CHANNEL_PATTERN.format(id=_channel_key(project, Project))
 
 
 def workspace_channel(workspace: Workspace | str | UUID) -> str:
@@ -64,11 +58,4 @@ def workspace_channel(workspace: Workspace | str | UUID) -> str:
     prefer passing Workspace or str to make use of cached b64id,
     use UUID if you are dealing with non prefetched related objects
     """
-    key = (
-        workspace.b64id
-        if isinstance(workspace, Workspace)
-        else encode_uuid_to_b64str(workspace)
-        if isinstance(workspace, UUID)
-        else workspace
-    )
-    return _WORKSPACE_CHANNEL_PATTERN.format(id=key)
+    return _WORKSPACE_CHANNEL_PATTERN.format(id=_channel_key(workspace, Workspace))
